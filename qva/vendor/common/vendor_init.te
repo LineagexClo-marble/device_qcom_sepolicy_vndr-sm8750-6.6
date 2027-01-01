@@ -51,6 +51,7 @@ set_prop(vendor_init, vendor_wigig_prop)
 set_prop(vendor_init, vendor_qspm_prop)
 
 set_prop(vendor_init, vendor_mpctl_prop)
+set_prop(vendor_init, vendor_power_laminar_prop)
 get_prop(vendor_init, vendor_procomp_prop)
 allow vendor_init kernel:process setsched;
 allow vendor_init kernel:dir search;
