@@ -175,3 +175,7 @@ vendor.trustedui.service_start            u:object_r:vendor_trustedui_start_prop
 
 # Secure camera properties for configuring process startup
 vendor.secureprocessor.service_start u:object_r:vendor_secureprocessor_start_prop:s0
+
+# Power HAL
+ro.vendor.power.laminar.               u:object_r:vendor_power_laminar_prop:s0
+vendor.power.laminar.                  u:object_r:vendor_power_laminar_prop:s0

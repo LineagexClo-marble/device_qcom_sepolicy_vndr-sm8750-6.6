@@ -48,6 +48,7 @@ ro.vendor.confqmaa            u:object_r:vendor_confqmaa:s0 exact bool
 #perf
 vendor.post_boot.parsed                u:object_r:vendor_mpctl_prop:s0
 vendor.perf.cores_online               u:object_r:vendor_mpctl_prop:s0
+vendor.perf.expensive_rendering        u:object_r:vendor_mpctl_prop:s0
 persist.vendor.qti.                    u:object_r:vendor_mpctl_prop:s0
 ro.vendor.at_library                   u:object_r:vendor_mpctl_prop:s0
 vendor.debug.trace.perf                u:object_r:vendor_mpctl_prop:s0

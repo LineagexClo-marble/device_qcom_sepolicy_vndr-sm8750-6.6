@@ -29,3 +29,23 @@ allow hal_power_default vendor_hbtp_kernel_sysfs:file rw_file_perms;
 
 hal_client_domain(hal_power_default, vendor_hal_perf)
 hal_client_domain(hal_power_default, hal_graphics_composer)
+
+# The power HAL raises the GPU frequency floor for blurred frames.
+allow hal_power_default vendor_sysfs_kgsl:dir search;
+allow hal_power_default vendor_sysfs_kgsl:lnk_file read;
+allow hal_power_default vendor_sysfs_kgsl:file rw_file_perms;
+allow hal_power_default vendor_sysfs_devfreq:dir search;
+allow hal_power_default vendor_sysfs_devfreq:file r_file_perms;
+
+# It also sets uclamp.min on the threads of ADPF hint sessions. Apps run with
+# MLS categories, so the domain has to be trusted to reach them.
+typeattribute hal_power_default mlstrustedsubject;
+allow hal_power_default self:capability sys_nice;
+allow hal_power_default {
+    appdomain
+    hal_graphics_composer_default
+    surfaceflinger
+    system_server
+}:process setsched;
+
+get_prop(hal_power_default, vendor_power_laminar_prop)
